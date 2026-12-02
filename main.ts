@@ -20,9 +20,14 @@ const LINE =
   "Day 7 without water. I'm not saying I'm dying, but the succulent next door just filed my obituary.";
 
 // Gate mirror: the house gate accepts 1-140 characters of non-whitespace
-// text. Fail loudly here rather than write a line the gate would refuse.
+// text, and the brief caps the line at 20 words. Fail loudly here rather
+// than write a line either cap would refuse.
+const wordCount = LINE.split(/\s+/).filter(Boolean).length;
 if (LINE.length < 1 || LINE.length > 140 || !LINE.trim()) {
   throw new Error(`entry line is ${LINE.length} chars, outside the 1-140 gate`);
+}
+if (wordCount > 20) {
+  throw new Error(`entry line is ${wordCount} words, over the 20-word cap`);
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
